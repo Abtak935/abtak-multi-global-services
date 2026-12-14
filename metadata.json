@@ -1,0 +1,6 @@
+{
+  "name": "ABTAK MULTI GLOBAL SERVICES",
+  "description": "Your global partner in genuine smartphones, smartwatches, earbuds, laptops, tablets, and electronic accessories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

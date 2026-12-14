@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root {
+  --abtak-blue-deep: #03174e;
+  --abtak-blue: #062575;
+  --abtak-blue-mid: #0b38a4;
+  --abtak-blue-tint: #eef3ff;
+  --abtak-gold: #f6c300;
+  --abtak-gold-bright: #ffd21f;
+  --abtak-gold-deep: #d9a400;
+  --abtak-ink: #0b1736;
+  --abtak-muted: #51607f;
+  --abtak-surface: #f7f9fc;
+  --abtak-border: #e3e9f4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    color: var(--abtak-ink);
+    background-color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes abtakGoldShine {
+  0% {
+    background-position: 120% 50%;
+  }
+  100% {
+    background-position: -120% 50%;
+  }
+}
+
+@keyframes abtakTopMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.abtak-gold-shine {
+  background-image: linear-gradient(
+    110deg,
+    #f6c300 0%,
+    #ffd21f 32%,
+    #fff7c2 48%,
+    #ffd21f 64%,
+    #f6c300 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 8px rgba(246, 195, 0, 0.45));
+  animation: abtakGoldShine 3.6s linear infinite;
+}
+
+.abtak-marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+}
+
+.abtak-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: abtakTopMarquee 24s linear infinite;
+}
+
+.abtak-marquee-viewport:hover .abtak-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .abtak-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
